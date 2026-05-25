@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Weather App</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial;
+}
+
+body{
+    background:#0f172a;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+.container{
+    width:420px;
+    background:#1e293b;
+    padding:25px;
+    border-radius:22px;
+    color:white;
+    text-align:center;
+    box-shadow:0 0 25px rgba(0,0,0,0.4);
+}
+
+input{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:12px;
+    background:#334155;
+    color:white;
+    outline:none;
+    font-size:15px;
+}
+
+button{
+    width:100%;
+    padding:15px;
+    margin-top:15px;
+    border:none;
+    border-radius:12px;
+    background:#22c55e;
+    color:white;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#16a34a;
+}
+
+.card{
+    margin-top:25px;
+    background:#334155;
+    padding:20px;
+    border-radius:14px;
+    line-height:2;
+    font-size:18px;
+}
+
+.temp{
+    font-size:40px;
+    font-weight:bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>🌤 AI Weather App</h2>
+
+    <input
+    type="text"
+    id="city"
+    placeholder="Shahar kiriting">
+
+    <button onclick="getWeather()">
+        Get Weather
+    </button>
+
+    <div class="card" id="card">
+        Natija shu yerda chiqadi...
+    </div>
+
+</div>
+
+<script>
+
+function getWeather(){
+
+    let city =
+    document.getElementById("city").value;
+
+    let card =
+    document.getElementById("card");
+
+    if(city.trim() === ""){
+
+        card.innerHTML =
+        "Shahar kiriting ❌";
+
+        return;
+    }
+
+    // Demo weather (fake API)
+    let temp = Math.floor(Math.random() * 35) + 5;
+    let humidity = Math.floor(Math.random() * 60) + 20;
+
+    card.innerHTML = `
+    
+        🌍 City: ${city}
+        <br><br>
+
+        <div class="temp">${temp}°C</div>
+
+        💧 Humidity: ${humidity}%
+        <br>
+
+        ☀ Condition: Sunny (demo)
+
+    `;
+}
+
+</script>
+
+</body>
+</html>
